@@ -1,0 +1,28 @@
+CREATE DATABASE QuanLyBanHang;
+USE QuanLyBanHang;
+CREATE TABLE Customer (
+    cID INT PRIMARY KEY AUTO_INCREMENT,
+    cName VARCHAR(100) NOT NULL,
+    cAge INT CHECK (cAge >= 0)
+);
+CREATE TABLE Orders (
+    oID INT PRIMARY KEY AUTO_INCREMENT,
+    cID INT,
+    oDate DATE NOT NULL,
+    oTotalPrice DECIMAL(12,2) DEFAULT 0,
+    FOREIGN KEY (cID) REFERENCES Customer(cID)
+);
+CREATE TABLE Product (
+    pID INT PRIMARY KEY AUTO_INCREMENT,
+    pName VARCHAR(100) NOT NULL,
+    pPrice DECIMAL(10,2) CHECK (pPrice >= 0)
+);
+CREATE TABLE OrderDetail (
+    oID INT,
+    pID INT,
+    odQTY INT CHECK (odQTY > 0),
+    PRIMARY KEY (oID, pID),
+    FOREIGN KEY (oID) REFERENCES Orders (oID),
+    FOREIGN KEY (pID) REFERENCES Product(pID)
+);
+
